@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulim Delivery | Bebidas e Conveniência em Ituiutaba-MG</title>
+    <meta name="description" content="Delivery de bebidas e conveniência em Ituiutaba-MG. Heineken, Amstel, whisky, vodka, energético e muito mais. Entrega rápida na sua porta!">
+    <meta name="keywords" content="delivery bebidas ituiutaba, cerveja delivery ituiutaba, heineken delivery ituiutaba, amstel delivery ituiutaba, conveniência delivery ituiutaba">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;0,900;1,900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --amarelo: #ffc500;
+            --amarelo-escuro: #f9c104;
+            --preto: #1c1c1c;
+            --branco: #ffffff;
+            --cinza: #f5f5f5;
+            --cinza-texto: #333333;
+            --verde: #30d07b;
+            --vermelho: #f54337;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Roboto', sans-serif; background: var(--branco); color: var(--cinza-texto); overflow-x: hidden; }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: var(--amarelo);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--preto);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span { color: var(--branco); }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-info {
+            font-size: 0.78rem;
+            color: var(--preto);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-entrar {
+            background: transparent;
+            color: var(--preto);
+            border: 2px solid var(--preto);
+            border-radius: 24px;
+            font-weight: 700;
+            padding: 8px 24px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .btn-entrar:hover { background: var(--preto); color: var(--amarelo); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2.5px;
+            background: var(--preto);
+            border-radius: 2px;
+            transition: all 0.3s;
+            transform-origin: center;
+        }
+
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px; left: 0; right: 0;
+            background: var(--amarelo);
+            z-index: 99;
+            padding: 20px 24px;
+            flex-direction: column;
+            border-top: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .mobile-menu.open { display: flex; }
+
+        .mobile-menu a {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--preto);
+            text-decoration: none;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .mobile-menu a:last-child { border-bottom: none; }
+
+        /* HERO */
+        .hero {
+            background: var(--amarelo);
+            padding: 120px 40px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🍺';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.06;
+            top: -40px;
+            right: -60px;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '🥃';
+            position: absolute;
+            font-size: 16rem;
+            opacity: 0.06;
+            bottom: -40px;
+            left: -40px;
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--preto);
+            color: var(--amarelo);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding: 6px 16px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 5.5rem);
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            color: var(--branco);
+            line-height: 1.0;
+            margin-bottom: 16px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        .hero h1 span { color: var(--preto); }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--preto);
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .hero-search {
+            display: flex;
+            align-items: center;
+            background: var(--branco);
+            border-radius: 30px;
+            padding: 6px 6px 6px 20px;
+            max-width: 520px;
+            margin: 0 auto 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+        }
+
+        .hero-search input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            font-family: 'Roboto', sans-serif;
+            color: var(--cinza-texto);
+            background: transparent;
+        }
+
+        .hero-search input::placeholder { color: #aaa; }
+
+        .btn-buscar {
+            background: var(--preto);
+            color: var(--amarelo);
+            border: none;
+            border-radius: 24px;
+            padding: 12px 28px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            font-family: 'Roboto', sans-serif;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-buscar:hover { background: #333; }
+
+        .hero-badges {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge {
+            background: rgba(0,0,0,0.12);
+            color: var(--preto);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* CATEGORIAS */
+        .categorias {
+            padding: 60px 40px;
+            background: var(--branco);
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--preto);
+            margin-bottom: 32px;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .categorias-scroll {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            scrollbar-width: none;
+        }
+
+        .categorias-scroll::-webkit-scrollbar { display: none; }
+
+        .cat-card {
+            flex-shrink: 0;
+            width: 100px;
+            background: var(--cinza);
+            border-radius: 16px;
+            padding: 16px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+
+        .cat-card.destaque { background: var(--amarelo); }
+
+        .cat-emoji { font-size: 2.2rem; }
+
+        .cat-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--preto);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+        }
+
+        /* PRODUTOS EM DESTAQUE */
+        .produtos {
+            padding: 60px 40px;
+            background: var(--cinza);
+        }
+
+        .produtos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .ver-todos {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--preto);
+            text-decoration: none;
+            border-bottom: 2px solid var(--amarelo);
+            padding-bottom: 2px;
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .produto-card {
+            background: var(--branco);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+        }
+
+        .produto-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            background: var(--cinza);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .produto-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .produto-info {
+            padding: 16px;
+        }
+
+        .produto-nome {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--preto);
+            margin-bottom: 4px;
+        }
+
+        .produto-desc {
+            font-size: 0.75rem;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .produto-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .produto-preco {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--preto);
+        }
+
+        .btn-add {
+            background: var(--amarelo);
+            color: var(--preto);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-add:hover { background: var(--amarelo-escuro); transform: scale(1.1); }
+
+        /* FRETE GRÁTIS BANNER */
+        .banner-frete {
+            background: var(--preto);
+            padding: 32px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .banner-frete-text {
+            font-size: 1.3rem;
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            color: var(--amarelo);
+        }
+
+        .banner-frete-sub {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.7);
+            font-weight: 400;
+        }
+
+        .btn-pedir {
+            background: var(--amarelo);
+            color: var(--preto);
+            border: none;
+            border-radius: 24px;
+            padding: 14px 32px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: 'Roboto', sans-serif;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-pedir:hover { background: var(--amarelo-escuro); transform: translateY(-2px); }
+
+        /* COMO FUNCIONA */
+        .como-funciona {
+            padding: 80px 40px;
+            background: var(--branco);
+        }
+
+        .como-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .como-card {
+            text-align: center;
+            padding: 40px 32px;
+            border-radius: 20px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+
+        .como-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+            border-color: var(--amarelo);
+        }
+
+        .como-emoji {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .como-num {
+            display: inline-block;
+            background: var(--amarelo);
+            color: var(--preto);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 0.9rem;
+            line-height: 32px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .como-titulo {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--preto);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .como-texto {
+            font-size: 0.88rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* BANNER APP */
+        .banner-app {
+            background: var(--amarelo);
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-app::before {
+            content: 'PAULIM';
+            position: absolute;
+            font-size: 12rem;
+            font-weight: 900;
+            font-style: italic;
+            color: rgba(0,0,0,0.05);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .banner-app-text h2 {
+            font-size: clamp(2rem, 3.5vw, 3.5rem);
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            color: var(--preto);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .banner-app-text p {
+            font-size: 1rem;
+            color: var(--preto);
+            line-height: 1.7;
+            margin-bottom: 32px;
+            opacity: 0.8;
+        }
+
+        .banner-app-emojis {
+            font-size: 8rem;
+            text-align: center;
+            line-height: 1;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--amarelo);
+            padding: 60px 40px 32px;
+            border-top: 3px solid rgba(0,0,0,0.1);
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+            padding-bottom: 48px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .footer-logo-text {
+            font-size: 2rem;
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            color: var(--preto);
+            margin-bottom: 12px;
+        }
+
+        .footer-desc {
+            font-size: 0.85rem;
+            color: var(--preto);
+            opacity: 0.7;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-horario {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--preto);
+            color: var(--amarelo);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .footer-heading {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 900;
+            color: var(--preto);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            font-size: 0.88rem;
+            color: var(--preto);
+            opacity: 0.7;
+            text-decoration: none;
+            transition: opacity 0.2s;
+            font-weight: 400;
+        }
+
+        .footer-links a:hover { opacity: 1; }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--preto);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .social-btn:hover { transform: scale(1.1); }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--preto);
+            opacity: 0.6;
+        }
+
+        .footer-bottom strong { opacity: 1; font-weight: 900; }
+
+        /* WHATSAPP */
+        .wa-float {
+            position: fixed;
+            bottom: 32px; right: 32px;
+            width: 64px; height: 64px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(37,211,102,0.5);
+            z-index: 50;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .wa-float:hover { transform: scale(1.1); }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header { padding: 0 20px; }
+            .header-info { display: none; }
+            .btn-entrar { display: none; }
+            .hamburger { display: flex; }
+
+            .hero { padding: 100px 24px 60px; }
+            .categorias, .produtos, .como-funciona { padding: 48px 24px; }
+            .banner-frete { padding: 24px; flex-direction: column; text-align: center; }
+            .banner-app { grid-template-columns: 1fr; padding: 60px 24px; gap: 32px; }
+            .banner-app-emojis { font-size: 5rem; }
+            .produtos-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .como-grid { grid-template-columns: 1fr; }
+            footer { padding: 48px 24px 24px; }
+            .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+        }
+
+        @media (max-width: 480px) {
+            .produtos-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-top { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Paulim <span>Delivery</span></div>
+        <div class="header-right">
+            <div class="header-info">🕐 09h às 00h — Todo dia</div>
+            <a href="https://wa.me/5534999999999?text=Oi!+Quero+fazer+um+pedido!" target="_blank">
+                <button class="btn-entrar">Fazer Pedido</button>
+            </a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#categorias" onclick="closeMobile()">Categorias</a>
+        <a href="#produtos" onclick="closeMobile()">Produtos</a>
+        <a href="#como-funciona" onclick="closeMobile()">Como funciona</a>
+        <a href="https://wa.me/5534999999999?text=Oi!+Quero+fazer+um+pedido!" target="_blank" onclick="closeMobile()">🛒 Fazer Pedido</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-tag">📍 Entregamos em toda Ituiutaba - MG</div>
+        <h1>Sua bebida<br><span>gelada</span><br>na porta!</h1>
+        <p class="hero-sub">Heineken, Amstel, whisky, vodka, energético e muito mais</p>
+        <div class="hero-search">
+            <span style="font-size: 1.2rem; margin-right: 8px;">📍</span>
+            <input type="text" placeholder="Digite seu endereço em Ituiutaba...">
+            <a href="https://wa.me/5534999999999?text=Oi!+Quero+fazer+um+pedido!" target="_blank">
+                <button class="btn-buscar">Pedir agora</button>
+            </a>
+        </div>
+        <div class="hero-badges">
+            <div class="hero-badge">🍺 Cervejas geladas</div>
+            <div class="hero-badge">🥃 Destilados</div>
+            <div class="hero-badge">⚡ Energéticos</div>
+            <div class="hero-badge">🚚 Entrega rápida</div>
+        </div>
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section id="categorias" class="categorias">
+        <h2 class="section-title reveal">O que você quer?</h2>
+        <div class="categorias-scroll reveal">
+            <a href="https://wa.me/5534999999999?text=Quero+pedir+cervejas!" target="_blank" class="cat-card destaque">
+                <span class="cat-emoji">🍺</span>
+                <span class="cat-label">Cervejas</span>
+            </a>
+            <a href="https://wa.me/5534999999999?text=Quero+pedir+whisky!" target="_blank" class="cat-card">
+                <span class="cat-emoji">🥃</span>
+                <span class="cat-label">Whisky</span>
+            </a>
+            <a href="https://wa.me/5534999999999?text=Quero+pedir+vodka!" target="_blank" class="cat-card">
+                <span class="cat-emoji">🍸</span>
+                <span class="cat-label">Vodka</span>
+            </a>
+            <a href="https://wa.me/5534999999999?text=Quero+pedir+energético!" target="_blank" class="cat-card">
+                <span class="cat-emoji">⚡</span>
+                <span class="cat-label">Energético</span>
+            </a>
+            <a href="https://wa.me/5534999999999?text=Quero+pedir+espetinho!" target="_blank" class="cat-card">
+                <span class="cat-emoji">🍢</span>
+                <span class="cat-label">Espetinho</span>
+            </a>
+            <a href="https://wa.me/5534999999999?text=Quero+pedir+skinny!" target="_blank" class="cat-card">
+                <span class="cat-emoji">🥤</span>
+                <span class="cat-label">Skinny</span>
+            </a>
+            <a href="https://wa.me/5534999999999?text=Quero+pedir+gelo!" target="_blank" class="cat-card">
+                <span class="cat-emoji">🧊</span>
+                <span class="cat-label">Gelo</span>
+            </a>
+            <a href="https://wa.me/5534999999999?text=Quero+pedir+cigarro!" target="_blank" class="cat-card">
+                <span class="cat-emoji">🚬</span>
+                <span class="cat-label">Cigarro</span>
+            </a>
+            <a href="https://wa.me/5534999999999?text=Quero+pedir+carvão!" target="_blank" class="cat-card">
+                <span class="cat-emoji">🪨</span>
+                <span class="cat-label">Carvão</span>
+            </a>
+            <a href="https://wa.me/5534999999999?text=Quero+pedir+higiene!" target="_blank" class="cat-card">
+                <span class="cat-emoji">🧴</span>
+                <span class="cat-label">Higiene</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- PRODUTOS DESTAQUE -->
+    <section id="produtos" class="produtos">
+        <div class="produtos-header reveal">
+            <h2 class="section-title" style="margin-bottom:0">Mais pedidos 🔥</h2>
+            <a href="https://wa.me/5534999999999?text=Quero+ver+todos+os+produtos!" target="_blank" class="ver-todos">Ver todos →</a>
+        </div>
+        <div class="produtos-grid">
+            <div class="produto-card reveal reveal-delay-1">
+                <div class="produto-img">🍺</div>
+                <div class="produto-info">
+                    <div class="produto-nome">Heineken Lata 350ml</div>
+                    <div class="produto-desc">Gelada e pronta pra entrega</div>
+                    <div class="produto-footer">
+                        <span class="produto-preco">R$ 5,00</span>
+                        <a href="https://wa.me/5534999999999?text=Quero+pedir+Heineken+350ml!" target="_blank" class="btn-add">+</a>
+                    </div>
+                </div>
+            </div>
+            <div class="produto-card reveal reveal-delay-2">
+                <div class="produto-img">🍺</div>
+                <div class="produto-info">
+                    <div class="produto-nome">Amstel Lata 350ml</div>
+                    <div class="produto-desc">Gelada e pronta pra entrega</div>
+                    <div class="produto-footer">
+                        <span class="produto-preco">R$ 5,00</span>
+                        <a href="https://wa.me/5534999999999?text=Quero+pedir+Amstel+350ml!" target="_blank" class="btn-add">+</a>
+                    </div>
+                </div>
+            </div>
+            <div class="produto-card reveal reveal-delay-3">
+                <div class="produto-img">🥃</div>
+                <div class="produto-info">
+                    <div class="produto-nome">Whisky JB 1L</div>
+                    <div class="produto-desc">Entrega em toda Ituiutaba</div>
+                    <div class="produto-footer">
+                        <span class="produto-preco">R$ 89,00</span>
+                        <a href="https://wa.me/5534999999999?text=Quero+pedir+Whisky+JB+1L!" target="_blank" class="btn-add">+</a>
+                    </div>
+                </div>
+            </div>
+            <div class="produto-card reveal reveal-delay-4">
+                <div class="produto-img">⚡</div>
+                <div class="produto-info">
+                    <div class="produto-nome">Red Bull 250ml</div>
+                    <div class="produto-desc">Energia quando você precisar</div>
+                    <div class="produto-footer">
+                        <span class="produto-preco">R$ 12,00</span>
+                        <a href="https://wa.me/5534999999999?text=Quero+pedir+Red+Bull!" target="_blank" class="btn-add">+</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER FRETE -->
+    <div class="banner-frete">
+        <div>
+            <div class="banner-frete-text">🚚 Frete grátis acima de R$ 60,00</div>
+            <div class="banner-frete-sub">Entregamos em toda Ituiutaba em até 40 minutos</div>
+        </div>
+        <a href="https://wa.me/5534999999999?text=Oi!+Quero+fazer+um+pedido!" target="_blank" class="btn-pedir">Pedir agora →</a>
+    </div>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="como-funciona">
+        <h2 class="section-title reveal" style="text-align:center">Como funciona?</h2>
+        <div class="como-grid">
+            <div class="como-card reveal reveal-delay-1">
+                <span class="como-emoji">📱</span>
+                <div class="como-num">1</div>
+                <div class="como-titulo">Escolha seus produtos</div>
+                <p class="como-texto">Navegue pelas categorias e escolha o que você quer. Cervejas, destilados, energéticos e muito mais disponíveis.</p>
+            </div>
+            <div class="como-card reveal reveal-delay-2">
+                <span class="como-emoji">💬</span>
+                <div class="como-num">2</div>
+                <div class="como-titulo">Envie pelo WhatsApp</div>
+                <p class="como-texto">Clique em "Pedir agora" e nos envie seu pedido pelo WhatsApp. Simples, rápido e sem complicação.</p>
+            </div>
+            <div class="como-card reveal reveal-delay-3">
+                <span class="como-emoji">🚀</span>
+                <div class="como-num">3</div>
+                <div class="como-titulo">Receba em casa</div>
+                <p class="como-texto">Seu pedido chega gelado na sua porta em até 40 minutos. Pagamento na entrega — PIX, dinheiro ou cartão.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER APP -->
+    <section class="banner-app">
+        <div class="banner-app-text reveal">
+            <h2>Bebida gelada<br>sempre que<br>você quiser!</h2>
+            <p>De domingo a domingo, das 09h à meia-noite. Entregamos em toda Ituiutaba com rapidez e qualidade.</p>
+            <a href="https://wa.me/5534999999999?text=Oi!+Quero+fazer+um+pedido!" target="_blank" class="btn-pedir">Fazer pedido agora →</a>
+        </div>
+        <div class="banner-app-emojis reveal reveal-delay-1">
+            🍺🥃<br>🥤⚡<br>🧊🍢
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div>
+                <div class="footer-logo-text">Paulim Delivery</div>
+                <p class="footer-desc">Delivery de bebidas e conveniência em Ituiutaba-MG. Heineken, Amstel, whisky, vodka, energético e muito mais na sua porta.</p>
+                <div class="footer-horario">🕐 Todo dia — 09h às 00h</div>
+                <div class="footer-social">
+                    <a href="#" class="social-btn">📸</a>
+                    <a href="#" class="social-btn">📘</a>
+                    <a href="https://wa.me/5534999999999" target="_blank" class="social-btn">💬</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-heading">Categorias</div>
+                <div class="footer-links">
+                    <a href="#">🍺 Cervejas</a>
+                    <a href="#">🥃 Whisky</a>
+                    <a href="#">🍸 Vodka</a>
+                    <a href="#">⚡ Energéticos</a>
+                    <a href="#">🧊 Gelo</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-heading">Mais produtos</div>
+                <div class="footer-links">
+                    <a href="#">🍢 Espetinho</a>
+                    <a href="#">🥤 Skinny</a>
+                    <a href="#">🚬 Cigarro</a>
+                    <a href="#">🪨 Carvão</a>
+                    <a href="#">🧴 Higiene</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-heading">Atendimento</div>
+                <div class="footer-links">
+                    <a href="https://wa.me/5534999999999" target="_blank">💬 WhatsApp</a>
+                    <a href="#">📍 Ituiutaba - MG</a>
+                    <a href="#">🕐 09h às 00h</a>
+                    <a href="#">Todo dia</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Paulim Delivery — Ituiutaba, MG &nbsp;|&nbsp; Desenvolvido por <strong>DI-HALI DIGITAL</strong></p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/5534999999999?text=Oi!+Quero+fazer+um+pedido+no+Paulim+Delivery!" target="_blank" class="wa-float" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+        function closeMobile() {
+            hamburger.classList.remove('open');
+            mobileMenu.classList.remove('open');
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
